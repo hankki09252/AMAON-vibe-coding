@@ -1,13 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { recommendedProducts } from "./recommended-products";
 import styles from "./product-banner.module.css";
 
-const products = [
-  { name: "벤플로", category: "헬멧 관리", description: "훈련 후 헬멧과 장비 관리에 관심 있다면", image: "/benflo-product-cutout.png", thumbnail: "/benflo-helmet-detail.png", href: "https://slit.to/s/n73h83", theme: "violet" },
-  { name: "바로 먹는 고구마", category: "간편 간식", description: "훈련 전후 간편하게 챙기는 간식", image: "/sweet-potato-product-cutout.png", thumbnail: "/amaon-sweet-potato-banner.png", href: "https://slit.to/@hankki09252/objet/o20261031bd2cc4da6e7a16f6", theme: "amber" },
-] as const;
+const products = recommendedProducts;
 
 export default function ProductShowcase() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -64,6 +63,7 @@ export default function ProductShowcase() {
         <span className={styles.action} aria-hidden="true">상품 2개 보기 <span>→</span></span>
         <span className={styles.impact} aria-hidden="true" />
       </button>
+      <Link className={styles.hubLink} href="/recommend">아마ON by 한끼방패 추천 제품 모두 보기 <span aria-hidden="true">→</span></Link>
 
       <dialog id="amaon-product-dialog" ref={dialogRef} className={`${styles.dialog} ${product.theme === "violet" ? styles.violet : styles.amber}`} aria-labelledby="amaon-product-title" onClose={() => setIsOpen(false)}>
         <div className={styles.showcase}>
@@ -95,6 +95,7 @@ export default function ProductShowcase() {
               </button>
             ))}</div>
             <a className={styles.visit} href={product.href} target="_blank" rel="sponsored noopener noreferrer" aria-label={`${product.name} 상품 페이지 보기 (새 창)`}>상품 자세히 보기 <span aria-hidden="true">↗</span></a>
+            <Link className={styles.hubLinkInDialog} href="/recommend" onClick={closeProducts}>추천 제품 모음 페이지 보기 →</Link>
           </div>
         </div>
       </dialog>

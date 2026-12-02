@@ -1,4 +1,7 @@
 .banner { width: min(100% - 32px, 1440px); margin: 18px auto 0; }
+.hubLink { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: max-content; max-width: 100%; margin: 12px 4px 0 auto; color: #ff9c5b; font-size: 13px; font-weight: 900; text-decoration: none; }
+.hubLink:hover { color: #fff; }
+.hubLinkInDialog { grid-column: 1 / -1; display: block; color: #ffab73; font-size: 13px; font-weight: 900; text-align: center; text-decoration: none; }
 .trigger { position: relative; display: flex; align-items: center; width: 100%; min-height: 112px; gap: 18px; overflow: hidden; padding: 9px 24px 9px 12px; border: 1px solid #a34b18; border-left: 5px solid #ff6b00; border-radius: 12px; background: radial-gradient(circle at 12% 30%, #3a1c0d 0, transparent 31%), linear-gradient(110deg, #1d130e, #0d0d0e 68%, #17100b); box-shadow: 0 6px 0 #2e1407, 0 17px 30px #0009, inset 0 1px 0 #ffffff20; color: #fff; font: inherit; text-align: left; cursor: pointer; transform: translateY(-3px); transition: transform 160ms ease, box-shadow 160ms ease; }
 .trigger:hover { box-shadow: 0 8px 0 #2e1407, 0 22px 36px #000b, 0 0 20px #ff6b0038; transform: translateY(-5px); }
 .trigger:active, .trigger.pressed { box-shadow: 0 1px 0 #2e1407, 0 4px 12px #0009, inset 0 3px 12px #0009, 0 0 22px #ff6b0070; transform: translateY(3px) scale(.992); }
