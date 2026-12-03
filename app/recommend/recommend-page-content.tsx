@@ -7,7 +7,7 @@ import { recommendUrl, recommendedProducts } from "../recommended-products";
 import styles from "./recommend.module.css";
 
 type Category = "전체" | (typeof recommendedProducts)[number]["category"];
-const categories: Category[] = ["전체", "훈련 후 관리", "간편 간식"];
+const categories: Category[] = ["전체", "훈련 후 관리", "간편 간식", "간편 보충"];
 
 export default function RecommendPageContent() {
   const [category, setCategory] = useState<Category>("전체");
@@ -47,7 +47,7 @@ export default function RecommendPageContent() {
     </section>
 
     <section className={styles.sharePanel} aria-label="추천 제품 페이지 공유">
-      <div><small>ONE LINK · SNS PROFILE</small><h2>이 페이지 하나로 공유하세요.</h2><p>인스타그램·스레드·블로그 프로필이나 게시물에 아래 주소를 붙여넣으면 두 제품을 함께 소개할 수 있습니다.</p></div>
+      <div><small>ONE LINK · SNS PROFILE</small><h2>이 페이지 하나로 공유하세요.</h2><p>인스타그램·스레드·블로그 프로필이나 게시물에 아래 주소를 붙여넣으면 추천 제품을 함께 소개할 수 있습니다.</p></div>
       <div className={styles.shareControls}><code>{recommendUrl}</code><div><button type="button" onClick={() => void copyLink()}>주소 복사</button><button type="button" onClick={() => void shareLink()}>공유하기 ↗</button></div></div>
       {notice && <p className={styles.notice} role="status">{notice}</p>}
     </section>

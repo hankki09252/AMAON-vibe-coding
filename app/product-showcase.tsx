@@ -58,9 +58,10 @@ export default function ProductShowcase() {
         <span className={styles.preview} aria-hidden="true">
           <Image src="/benflo-helmet-detail.png" alt="" width={94} height={94} loading="lazy" sizes="(max-width: 640px) 72px, 94px" />
           <Image src="/amaon-sweet-potato-banner.png" alt="" width={43} height={43} loading="lazy" sizes="43px" />
+          <Image src="/mealit-pocket-shake.jpg" alt="" width={43} height={43} loading="lazy" sizes="43px" />
         </span>
-        <span className={styles.copy}><small>광고 · 아마ON 추천 상품</small><strong>훈련 끝, 다음 준비까지</strong><span>벤플로와 바로 먹는 고구마를 만나보세요.</span></span>
-        <span className={styles.action} aria-hidden="true">상품 2개 보기 <span>→</span></span>
+        <span className={styles.copy}><small>광고 · 아마ON 추천 상품</small><strong>훈련 끝, 다음 준비까지</strong><span>벤플로·바로 먹는 고구마·밀잇을 만나보세요.</span></span>
+        <span className={styles.action} aria-hidden="true">상품 {products.length}개 보기 <span>→</span></span>
         <span className={styles.impact} aria-hidden="true" />
       </button>
       <Link className={styles.hubLink} href="/recommend">아마ON by 한끼방패 추천 제품 모두 보기 <span aria-hidden="true">→</span></Link>

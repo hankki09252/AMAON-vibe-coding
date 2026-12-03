@@ -21,4 +21,14 @@ export const recommendedProducts = [
     href: "https://slit.to/@hankki09252/objet/o20261031bd2cc4da6e7a16f6",
     theme: "amber",
   },
+  {
+    id: "mealit-pocket-shake",
+    name: "밀잇 포켓형 단백질 쉐이크",
+    category: "간편 보충",
+    description: "물만 더해 마시는 포켓형 쉐이크. 맛과 구성은 판매 페이지에서 확인하세요.",
+    image: "/mealit-pocket-shake.jpg",
+    thumbnail: "/mealit-pocket-shake.jpg",
+    href: "https://slit.to/s/s6v5t9",
+    theme: "amber",
+  },
 ] as const;
