@@ -6,6 +6,7 @@ import Image from "next/image";
 import homeStyles from "./home-redesign.module.css";
 import supportStyles from "./support-banner.module.css";
 import ProductShowcase from "./product-showcase";
+import { loadSoundPreference, playInteractionSound, setSoundPreference } from "./interaction-sound";
 import { DEFAULT_INTRO_VIDEO_URL, parseIntroVideoUrl } from "./intro-video";
 import { homePartnerAds } from "./home-partner-ads";
 import Link from "next/link";
@@ -185,10 +186,23 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
   const [supportCopyNotice, setSupportCopyNotice] = useState("");
   const [signingOut, setSigningOut] = useState(false);
   const [activeMobileSection, setActiveMobileSection] = useState("top");
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const [showMobileBack, setShowMobileBack] = useState(false);
   const recentPlayersRef = useRef<HTMLDivElement>(null);
   const partnerAdsRef = useRef<HTMLDivElement>(null);
   const [activePartnerAd, setActivePartnerAd] = useState(0);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setSoundEnabled(loadSoundPreference()));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  function toggleSound() {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    setSoundPreference(next);
+    if (next) playInteractionSound("select");
+  }
 
   useEffect(() => {
     Promise.all([
@@ -478,6 +492,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
   }, [publishedPlayerSearchIndex, query]);
 
   function jumpToSection(sectionId: string) {
+    playInteractionSound("select");
     const pageUrl = new URL(window.location.href);
     if (pageUrl.searchParams.has("team") || pageUrl.searchParams.has("player")) {
       pageUrl.searchParams.delete("team");
@@ -518,6 +533,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
   }
 
   function openSearchedPlayer(result: (typeof currentPlayerSearchIndex)[number]) {
+    playInteractionSound("open");
     setProfileEntryError("");
     setPendingProfile({ team: result.sectionId, player: result.player.id });
     const url = new URL(window.location.href);
@@ -697,6 +713,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
           {isAdmin && <Link href="/#weekly-editor">위클리 글쓰기</Link>}
           <Link href="/#community">커뮤니티</Link>
         </nav>
+        <button type="button" className="sound-toggle sound-toggle-desktop" onClick={toggleSound} aria-pressed={soundEnabled} aria-label={`효과음 ${soundEnabled ? "끄기" : "켜기"}`}>{soundEnabled ? "♪ 효과음 켜짐" : "♪ 효과음 꺼짐"}</button>
         <PwaInstallButton />
         {signedIn ? <button className="outline-button" onClick={() => jumpToSection("community")}>내 회원정보</button> : <a className="outline-button" href="/login">로그인</a>}
         {signedIn ? <button type="button" className="logout-button" onClick={() => void signOut()} disabled={signingOut}>{signingOut ? "로그아웃 중…" : "로그아웃"}</button> : <a className="logout-button" href="/login?mode=signup">회원가입</a>}
@@ -707,7 +724,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
           <button
             type="button"
             className="mobile-menu-button"
-            onClick={() => setMobileMenuOpen(true)}
+            onClick={() => { playInteractionSound("select"); setMobileMenuOpen(true); }}
             aria-label="전체 메뉴 열기"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-site-menu"
@@ -734,6 +751,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
         <aside id="mobile-site-menu" className="mobile-drawer" aria-label="모바일 전체 메뉴" onMouseDown={(event) => event.stopPropagation()}>
           <div className="mobile-drawer-head">
             <div><small>AMAON MENU</small><strong>메뉴</strong></div>
+            <button type="button" className="sound-toggle" onClick={toggleSound} aria-pressed={soundEnabled} aria-label={`효과음 ${soundEnabled ? "끄기" : "켜기"}`}>{soundEnabled ? "♪ 소리 켜짐" : "♪ 소리 꺼짐"}</button>
             <button type="button" onClick={() => setMobileMenuOpen(false)} aria-label="메뉴 닫기">×</button>
           </div>
           <button type="button" className="mobile-member-card" onClick={() => signedIn ? jumpToSection("community") : window.location.assign("/login")}>
@@ -824,7 +842,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
               <span aria-hidden="true">⌕</span>
               <input
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => { setQuery(event.target.value); playInteractionSound("type"); }}
                 onKeyDown={(event) => {
                   if (event.key !== "Enter") return;
                   event.preventDefault();
@@ -1052,7 +1070,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
         )}
         <div className="filters" aria-label="지역 필터">
           {availableRegions.map((item) => (
-            <button key={item} className={region === item ? "active" : ""} onClick={() => setRegion(item)}>{item}</button>
+            <button key={item} className={region === item ? "active" : ""} onClick={() => { if (region !== item) playInteractionSound("select"); setRegion(item); }}>{item}</button>
           ))}
         </div>
         <div className="directory-head"><span>TEAM / REGION</span><span>ROSTER</span></div>
@@ -1111,7 +1129,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
             <input
               type="search"
               value={playerDirectoryQuery}
-              onChange={(event) => setPlayerDirectoryQuery(event.target.value)}
+              onChange={(event) => { setPlayerDirectoryQuery(event.target.value); playInteractionSound("type"); }}
               onKeyDown={(event) => {
                 if (event.key !== "Enter") return;
                 event.preventDefault();
@@ -1123,7 +1141,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
             {playerDirectoryQuery && <button type="button" onClick={() => setPlayerDirectoryQuery("")} aria-label="선수 검색어 지우기">×</button>}
           </label>
           <div className="player-directory-regions" aria-label="선수 지역 필터">
-            {availableRegions.map((item) => <button key={item} type="button" className={playerDirectoryRegion === item ? "active" : ""} onClick={() => setPlayerDirectoryRegion(item)}>{item}</button>)}
+            {availableRegions.map((item) => <button key={item} type="button" className={playerDirectoryRegion === item ? "active" : ""} onClick={() => { if (playerDirectoryRegion !== item) playInteractionSound("select"); setPlayerDirectoryRegion(item); }}>{item}</button>)}
           </div>
         </div>
         {visiblePlayerDirectory.length ? <div className="actual-player-grid">

@@ -2007,3 +2007,27 @@ footer p, footer small { color: #777; }
 @media (prefers-reduced-motion: reduce) {
   .community-story-cta, .community-story-feature-art, .community-story-tile { transition: none; }
 }
+
+/* Short, shared interaction feedback for search and navigation. */
+.sound-toggle { min-height: 36px; padding: 7px 10px; border: 1px solid #6b3b1d; border-radius: 7px; background: #1b120c; color: #ffb17a; font: inherit; font-size: 11px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.sound-toggle[aria-pressed="false"] { border-color: #444; background: #161616; color: #aaa; }
+.sound-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sound-toggle-desktop { position: fixed; right: 18px; bottom: 18px; z-index: 60; box-shadow: 0 8px 24px #0009; }
+@media (max-width: 800px) {
+  .sound-toggle-desktop { display: none; }
+  .mobile-drawer-head .sound-toggle { width: auto; height: 36px; margin-left: auto; margin-right: 8px; padding: 5px 8px; border-radius: 7px; font-size: 10px; line-height: 1.2; }
+}
+.member-home .hero-search, .member-home .hero-search button, .member-home .hero-search-results button,
+.member-home .mobile-bottom-nav button, .member-home .mobile-drawer-nav button,
+.member-home .filters button, .member-home .player-directory-regions button,
+.community-tabs button { transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease, background-color .14s ease; }
+.member-home .hero-search:focus-within { box-shadow: 0 22px 60px #0009, 0 0 0 3px #ff650080; }
+.member-home .hero-search button:active, .member-home .hero-search-results button:active,
+.member-home .mobile-bottom-nav button:active, .member-home .mobile-drawer-nav button:active,
+.member-home .filters button:active, .member-home .player-directory-regions button:active { transform: translateY(2px) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .member-home .hero-search, .member-home .hero-search button, .member-home .hero-search-results button,
+  .member-home .mobile-bottom-nav button, .member-home .mobile-drawer-nav button,
+  .member-home .filters button, .member-home .player-directory-regions button,
+  .community-tabs button { transition: none; }
+}

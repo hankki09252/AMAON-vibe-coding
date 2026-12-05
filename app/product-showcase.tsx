@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { recommendedProducts } from "./recommended-products";
 import styles from "./product-banner.module.css";
+import { playInteractionSound } from "./interaction-sound";
 
 const products = recommendedProducts;
 
@@ -31,6 +32,7 @@ export default function ProductShowcase() {
 
   function openProducts() {
     if (isPressed) return;
+    playInteractionSound("open");
     setIsPressed(true);
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     impactTimerRef.current = window.setTimeout(() => {
@@ -43,6 +45,7 @@ export default function ProductShowcase() {
   }
 
   function selectProduct(index: number) {
+    playInteractionSound("select");
     setSelectedIndex((index + products.length) % products.length);
     setBurstKey((key) => key + 1);
   }

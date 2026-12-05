@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { COMMUNITY_CATEGORIES, MEMBER_ROLE_LABELS, MEMBER_ROLES, activityLevel } from "./community-model";
+import { playInteractionSound } from "./interaction-sound";
 
 const VideoSubmissionAdmin = dynamic(() => import("./video-submission-admin"));
 const PlayerSubmissionAdmin = dynamic(() => import("./player-submission-admin"));
@@ -358,7 +359,7 @@ export default function CommunityBoard({ signedIn = false }: { signedIn?: boolea
           <div><small>MORE STORIES</small><strong>아마ON 이야기 더 보기</strong></div>
           {signedIn ? <button type="button" onClick={() => startStory(category === "all" ? "cheer" : category)}>이야기 남기기 ↗</button> : <a href="/login?mode=signup&returnTo=%2F%23community">회원으로 참여하기 ↗</a>}
         </div>
-        <div className="community-tabs" role="group" aria-label="커뮤니티 게시판"><button type="button" aria-pressed={category === "all"} className={category === "all" ? "active" : ""} onClick={() => setCategory("all")}>전체</button>{COMMUNITY_CATEGORIES.map(([value, label]) => <button key={value} type="button" aria-pressed={category === value} className={`${category === value ? "active" : ""} ${value === "report" ? "community-tab-report" : ""}`} onClick={() => setCategory(value)}>{label}</button>)}</div>
+        <div className="community-tabs" role="group" aria-label="커뮤니티 게시판"><button type="button" aria-pressed={category === "all"} className={category === "all" ? "active" : ""} onClick={() => { if (category !== "all") playInteractionSound("select"); setCategory("all"); }}>전체</button>{COMMUNITY_CATEGORIES.map(([value, label]) => <button key={value} type="button" aria-pressed={category === value} className={`${category === value ? "active" : ""} ${value === "report" ? "community-tab-report" : ""}`} onClick={() => { if (category !== value) playInteractionSound("select"); setCategory(value); }}>{label}</button>)}</div>
         {visiblePosts.map((post) => {
           const author = post.author;
           const badge = author?.identity_badge || "인증 대기";
