@@ -4,11 +4,22 @@ export type InteractionSound = "type" | "select" | "open";
 
 const preferenceKey = "amaon-interaction-sound";
 let enabled = true;
-let context: AudioContext | null = null;
 let lastTypeAt = 0;
+const players: Partial<Record<InteractionSound, HTMLAudioElement>> = {};
+
+function getPlayer(kind: InteractionSound) {
+  if (!players[kind]) {
+    const player = new Audio(`/sounds/${kind}.wav`);
+    player.preload = "auto";
+    player.volume = kind === "type" ? 0.7 : 0.9;
+    players[kind] = player;
+  }
+  return players[kind]!;
+}
 
 export function loadSoundPreference() {
   try { enabled = window.localStorage.getItem(preferenceKey) !== "off"; } catch { /* Storage can be unavailable. */ }
+  if (enabled) (["type", "select", "open"] as const).forEach((kind) => getPlayer(kind).load());
   return enabled;
 }
 
@@ -17,30 +28,19 @@ export function setSoundPreference(next: boolean) {
   try { window.localStorage.setItem(preferenceKey, next ? "on" : "off"); } catch { /* Keep the in-memory choice. */ }
 }
 
-export function playInteractionSound(kind: InteractionSound) {
-  if (!enabled || typeof window === "undefined" || document.hidden) return;
+export function playInteractionSound(kind: InteractionSound): Promise<boolean> {
+  if (!enabled || typeof window === "undefined") return Promise.resolve(false);
   if (kind === "type") {
     const now = performance.now();
-    if (now - lastTypeAt < 85) return;
+    if (now - lastTypeAt < 90) return Promise.resolve(false);
     lastTypeAt = now;
   }
   try {
-    context ??= new AudioContext();
-    if (context.state === "suspended") void context.resume();
-    const start = context.currentTime;
-    const oscillator = context.createOscillator();
-    const volume = context.createGain();
-    const notes = kind === "type" ? [590, 460] : kind === "select" ? [420, 620] : [310, 740];
-    const duration = kind === "type" ? 0.045 : kind === "select" ? 0.09 : 0.14;
-    oscillator.type = kind === "type" ? "sine" : "triangle";
-    oscillator.frequency.setValueAtTime(notes[0], start);
-    oscillator.frequency.exponentialRampToValueAtTime(notes[1], start + duration);
-    volume.gain.setValueAtTime(kind === "type" ? 0.018 : 0.035, start);
-    volume.gain.exponentialRampToValueAtTime(0.001, start + duration);
-    oscillator.connect(volume);
-    volume.connect(context.destination);
-    oscillator.start(start);
-    oscillator.stop(start + duration);
-    oscillator.onended = () => { oscillator.disconnect(); volume.disconnect(); };
-  } catch { /* Audio is optional when a browser or device blocks it. */ }
+    const player = getPlayer(kind);
+    if (!player.paused) player.pause();
+    if (player.readyState > 0 && player.currentTime > 0) player.currentTime = 0;
+    return player.play().then(() => true).catch(() => false);
+  } catch {
+    return Promise.resolve(false);
+  }
 }

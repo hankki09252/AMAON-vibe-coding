@@ -187,6 +187,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
   const [signingOut, setSigningOut] = useState(false);
   const [activeMobileSection, setActiveMobileSection] = useState("top");
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [soundTestNotice, setSoundTestNotice] = useState("");
   const [showMobileBack, setShowMobileBack] = useState(false);
   const recentPlayersRef = useRef<HTMLDivElement>(null);
   const partnerAdsRef = useRef<HTMLDivElement>(null);
@@ -200,8 +201,14 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
   function toggleSound() {
     const next = !soundEnabled;
     setSoundEnabled(next);
+    setSoundTestNotice("");
     setSoundPreference(next);
-    if (next) playInteractionSound("select");
+    if (next) void playInteractionSound("select");
+  }
+
+  async function testSound() {
+    const started = await playInteractionSound("open");
+    setSoundTestNotice(started ? "재생을 시작했습니다. 소리가 안 들리면 휴대폰 미디어 음량을 확인해 주세요." : "브라우저에서 재생하지 못했습니다. 화면을 다시 열어 주세요.");
   }
 
   useEffect(() => {
@@ -759,6 +766,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
             <span><small>MEMBER</small><strong>{signedIn ? "내 회원정보" : "로그인"}</strong></span>
             <b>→</b>
             </button>
+            <div className="mobile-sound-control"><button type="button" onClick={() => void testSound()} disabled={!soundEnabled}>▶ 효과음 테스트</button>{soundTestNotice && <small role="status">{soundTestNotice}</small>}</div>
             <nav className="mobile-drawer-nav" aria-label="전체 메뉴 항목">
               {[
                 { id: "top", icon: "⌂", eyebrow: "HOME", label: "홈" },
@@ -842,6 +850,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
               <span aria-hidden="true">⌕</span>
               <input
                 value={query}
+                onPointerDown={() => { void playInteractionSound("type"); }}
                 onChange={(event) => { setQuery(event.target.value); playInteractionSound("type"); }}
                 onKeyDown={(event) => {
                   if (event.key !== "Enter") return;
@@ -1129,6 +1138,7 @@ export default function Home({ signedIn = false, initialProfile = null, profileE
             <input
               type="search"
               value={playerDirectoryQuery}
+              onPointerDown={() => { void playInteractionSound("type"); }}
               onChange={(event) => { setPlayerDirectoryQuery(event.target.value); playInteractionSound("type"); }}
               onKeyDown={(event) => {
                 if (event.key !== "Enter") return;

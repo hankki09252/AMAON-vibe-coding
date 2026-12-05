@@ -2013,6 +2013,10 @@ footer p, footer small { color: #777; }
 .sound-toggle[aria-pressed="false"] { border-color: #444; background: #161616; color: #aaa; }
 .sound-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .sound-toggle-desktop { position: fixed; right: 18px; bottom: 18px; z-index: 60; box-shadow: 0 8px 24px #0009; }
+.mobile-sound-control { display: grid; gap: 5px; margin: -8px 0 14px; }
+.mobile-sound-control button { min-height: 38px; border: 1px solid #6b3b1d; border-radius: 7px; background: #21150d; color: #ffb17a; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+.mobile-sound-control button:disabled { opacity: .45; cursor: default; }
+.mobile-sound-control small { color: #bbb; font-size: 10px; line-height: 1.4; }
 @media (max-width: 800px) {
   .sound-toggle-desktop { display: none; }
   .mobile-drawer-head .sound-toggle { width: auto; height: 36px; margin-left: auto; margin-right: 8px; padding: 5px 8px; border-radius: 7px; font-size: 10px; line-height: 1.2; }
